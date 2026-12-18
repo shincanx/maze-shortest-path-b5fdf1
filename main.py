@@ -298,8 +298,8 @@ def solve(maze):
 
 
 def main():
-    in_dir = os.environ.get('MAKEFUN_INPUT_DIR') or '/input'
-    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR') or '/output'
+    in_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
     try:
         names = os.listdir(in_dir)
     except OSError:
@@ -315,8 +315,8 @@ def main():
     answers = [str(solve(m)) for m in data.rstrip(b'\n').split(b'\n\n')]
     out = ('\n'.join(answers) + '\n').encode()
     if name is not None:
-        stem = name[:-3] if name.endswith('.in') else name
-        with open(os.path.join(out_dir, stem + '.out'), 'wb') as fh:
+        stem = os.path.basename(name[:-3] if name.endswith('.in') else name)
+        with open(os.path.join(os.environ.get('MAKEFUN_OUTPUT_DIR', '/output'), stem) + '.out', 'wb') as fh:
             fh.write(out)
     else:
         import sys
